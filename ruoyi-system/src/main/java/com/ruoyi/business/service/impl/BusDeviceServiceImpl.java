@@ -1,6 +1,7 @@
 package com.ruoyi.system.service.impl;
 
 import java.util.List;
+import java.util.Map;
 import com.ruoyi.common.utils.DateUtils;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Service;
@@ -92,5 +93,16 @@ public class BusDeviceServiceImpl implements IBusDeviceService
     public int deleteBusDeviceByDeviceId(Long deviceId)
     {
         return busDeviceMapper.deleteBusDeviceByDeviceId(deviceId);
+    }
+
+    /**
+     * 统计设备状态数量
+     *
+     * @return 统计结果
+     */
+    @Override
+    public List<Map<String, Object>> selectDeviceStatusCount()
+    {
+        return busDeviceMapper.selectDeviceStatusCount();
     }
 }

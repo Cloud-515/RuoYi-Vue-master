@@ -42,3 +42,11 @@ export function delOrder(orderId) {
     method: 'delete'
   })
 }
+
+// 查询订单统计数据
+export function getStatistics() {
+  return request({
+    url: '/business/order/statistics',
+    method: 'get'
+  })
+}

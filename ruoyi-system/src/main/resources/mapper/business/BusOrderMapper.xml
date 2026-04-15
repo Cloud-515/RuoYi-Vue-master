@@ -102,4 +102,15 @@ PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
             #{orderId}
         </foreach>
     </delete>
+
+    <select id="selectOrderStatisticsLast7Days" resultType="java.util.HashMap">
+        select
+            date_format(create_time, '%Y-%m-%d') as orderDate,
+            ifnull(sum(total_money), 0) as totalIncome
+        from bus_order
+        where create_time &gt;= date_sub(curdate(), interval 6 day)
+          and create_time &lt; date_add(curdate(), interval 1 day)
+        group by date_format(create_time, '%Y-%m-%d')
+        order by orderDate asc
+    </select>
 </mapper>

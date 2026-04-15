@@ -1,6 +1,7 @@
 package com.ruoyi.system.controller;
 
 import java.util.List;
+import java.util.Map;
 import jakarta.servlet.http.HttpServletResponse;
 import org.springframework.security.access.prepost.PreAuthorize;
 import org.springframework.beans.factory.annotation.Autowired;
@@ -100,5 +101,16 @@ public class BusOrderController extends BaseController
     public AjaxResult remove(@PathVariable Long[] orderIds)
     {
         return toAjax(busOrderService.deleteBusOrderByOrderIds(orderIds));
+    }
+
+    /**
+     * 统计最近7天每天订单总收入
+     */
+    @PreAuthorize("@ss.hasPermi('system:order:list')")
+    @GetMapping("/statistics")
+    public AjaxResult statistics()
+    {
+        List<Map<String, Object>> statistics = busOrderService.selectOrderStatisticsLast7Days();
+        return AjaxResult.success(statistics);
     }
 }

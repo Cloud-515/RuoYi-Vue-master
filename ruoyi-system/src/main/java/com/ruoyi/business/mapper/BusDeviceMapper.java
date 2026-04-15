@@ -1,6 +1,7 @@
 package com.ruoyi.system.mapper;
 
 import java.util.List;
+import java.util.Map;
 import com.ruoyi.system.domain.BusDevice;
 
 /**
@@ -58,4 +59,11 @@ public interface BusDeviceMapper
      * @return 结果
      */
     public int deleteBusDeviceByDeviceIds(Long[] deviceIds);
+
+    /**
+     * 统计设备状态数量
+     *
+     * @return 统计结果
+     */
+    public List<Map<String, Object>> selectDeviceStatusCount();
 }

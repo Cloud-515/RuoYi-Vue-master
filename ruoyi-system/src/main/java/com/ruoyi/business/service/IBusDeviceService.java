@@ -1,6 +1,7 @@
 package com.ruoyi.system.service;
 
 import java.util.List;
+import java.util.Map;
 import com.ruoyi.system.domain.BusDevice;
 
 /**
@@ -58,4 +59,11 @@ public interface IBusDeviceService
      * @return 结果
      */
     public int deleteBusDeviceByDeviceId(Long deviceId);
+
+    /**
+     * 统计设备状态数量
+     *
+     * @return 统计结果
+     */
+    public List<Map<String, Object>> selectDeviceStatusCount();
 }

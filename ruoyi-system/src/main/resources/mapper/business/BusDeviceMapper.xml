@@ -100,4 +100,13 @@ PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
             #{deviceId}
         </foreach>
     </delete>
+
+    <select id="selectDeviceStatusCount" resultType="java.util.HashMap">
+        select
+            ifnull(device_status, 'unknown') as status,
+            count(1) as count
+        from bus_device
+        group by device_status
+        order by count desc
+    </select>
 </mapper>

@@ -42,3 +42,11 @@ export function delDevice(deviceId) {
     method: 'delete'
   })
 }
+
+// 统计设备状态数量
+export function getStatusCount() {
+  return request({
+    url: '/system/device/statusCount',
+    method: 'get'
+  })
+}

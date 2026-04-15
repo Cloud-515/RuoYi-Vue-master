@@ -1,6 +1,7 @@
 package com.ruoyi.system.mapper;
 
 import java.util.List;
+import java.util.Map;
 import com.ruoyi.system.domain.BusOrder;
 
 /**
@@ -58,4 +59,11 @@ public interface BusOrderMapper
      * @return 结果
      */
     public int deleteBusOrderByOrderIds(Long[] orderIds);
+
+    /**
+     * 统计最近7天每天订单总收入
+     *
+     * @return 统计结果
+     */
+    public List<Map<String, Object>> selectOrderStatisticsLast7Days();
 }

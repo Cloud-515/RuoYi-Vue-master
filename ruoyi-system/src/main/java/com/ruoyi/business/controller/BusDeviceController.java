@@ -1,6 +1,7 @@
 package com.ruoyi.system.controller;
 
 import java.util.List;
+import java.util.Map;
 import jakarta.servlet.http.HttpServletResponse;
 import org.springframework.security.access.prepost.PreAuthorize;
 import org.springframework.beans.factory.annotation.Autowired;
@@ -100,5 +101,16 @@ public class BusDeviceController extends BaseController
     public AjaxResult remove(@PathVariable Long[] deviceIds)
     {
         return toAjax(busDeviceService.deleteBusDeviceByDeviceIds(deviceIds));
+    }
+
+    /**
+     * 统计不同状态设备数量
+     */
+    @PreAuthorize("@ss.hasPermi('system:device:list')")
+    @GetMapping("/statusCount")
+    public AjaxResult statusCount()
+    {
+        List<Map<String, Object>> statusCountList = busDeviceService.selectDeviceStatusCount();
+        return AjaxResult.success(statusCountList);
     }
 }

@@ -1,6 +1,11 @@
 package com.ruoyi.system.service.impl;
 
+import java.math.BigDecimal;
+import java.time.LocalDate;
+import java.util.ArrayList;
+import java.util.LinkedHashMap;
 import java.util.List;
+import java.util.Map;
 import com.ruoyi.common.utils.DateUtils;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Service;
@@ -91,5 +96,32 @@ public class BusOrderServiceImpl implements IBusOrderService
     public int deleteBusOrderByOrderId(Long orderId)
     {
         return busOrderMapper.deleteBusOrderByOrderId(orderId);
+    }
+
+    /**
+     * 统计最近7天每天订单总收入
+     *
+     * @return 统计结果
+     */
+    @Override
+    public List<Map<String, Object>> selectOrderStatisticsLast7Days()
+    {
+        List<Map<String, Object>> dbStatistics = busOrderMapper.selectOrderStatisticsLast7Days();
+        Map<String, Object> statisticMap = new LinkedHashMap<>();
+        for (Map<String, Object> item : dbStatistics)
+        {
+            statisticMap.put(String.valueOf(item.get("orderDate")), item.get("totalIncome"));
+        }
+
+        List<Map<String, Object>> result = new ArrayList<>();
+        for (int i = 6; i >= 0; i--)
+        {
+            String date = LocalDate.now().minusDays(i).toString();
+            Map<String, Object> row = new LinkedHashMap<>();
+            row.put("date", date);
+            row.put("income", statisticMap.getOrDefault(date, BigDecimal.ZERO));
+            result.add(row);
+        }
+        return result;
     }
 }
