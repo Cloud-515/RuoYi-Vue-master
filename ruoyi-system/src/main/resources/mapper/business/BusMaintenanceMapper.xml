@@ -1,0 +1,81 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<!DOCTYPE mapper
+PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
+"http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.ruoyi.system.mapper.BusMaintenanceMapper">
+    
+    <resultMap type="BusMaintenance" id="BusMaintenanceResult">
+        <result property="maintenanceId"    column="maintenance_id"    />
+        <result property="deviceId"    column="device_id"    />
+        <result property="maintenanceType"    column="maintenance_type"    />
+        <result property="staffName"    column="staff_name"    />
+        <result property="cost"    column="cost"    />
+        <result property="result"    column="result"    />
+        <result property="maintenanceDate"    column="maintenance_date"    />
+    </resultMap>
+
+    <sql id="selectBusMaintenanceVo">
+        select maintenance_id, device_id, maintenance_type, staff_name, cost, result, maintenance_date from bus_maintenance
+    </sql>
+
+    <select id="selectBusMaintenanceList" parameterType="BusMaintenance" resultMap="BusMaintenanceResult">
+        <include refid="selectBusMaintenanceVo"/>
+        <where>  
+            <if test="deviceId != null "> and device_id = #{deviceId}</if>
+            <if test="maintenanceType != null  and maintenanceType != ''"> and maintenance_type = #{maintenanceType}</if>
+            <if test="staffName != null  and staffName != ''"> and staff_name like concat('%', #{staffName}, '%')</if>
+            <if test="cost != null "> and cost = #{cost}</if>
+            <if test="result != null  and result != ''"> and result = #{result}</if>
+            <if test="maintenanceDate != null "> and maintenance_date = #{maintenanceDate}</if>
+        </where>
+    </select>
+    
+    <select id="selectBusMaintenanceByMaintenanceId" parameterType="Long" resultMap="BusMaintenanceResult">
+        <include refid="selectBusMaintenanceVo"/>
+        where maintenance_id = #{maintenanceId}
+    </select>
+
+    <insert id="insertBusMaintenance" parameterType="BusMaintenance" useGeneratedKeys="true" keyProperty="maintenanceId">
+        insert into bus_maintenance
+        <trim prefix="(" suffix=")" suffixOverrides=",">
+            <if test="deviceId != null">device_id,</if>
+            <if test="maintenanceType != null">maintenance_type,</if>
+            <if test="staffName != null">staff_name,</if>
+            <if test="cost != null">cost,</if>
+            <if test="result != null">result,</if>
+            <if test="maintenanceDate != null">maintenance_date,</if>
+         </trim>
+        <trim prefix="values (" suffix=")" suffixOverrides=",">
+            <if test="deviceId != null">#{deviceId},</if>
+            <if test="maintenanceType != null">#{maintenanceType},</if>
+            <if test="staffName != null">#{staffName},</if>
+            <if test="cost != null">#{cost},</if>
+            <if test="result != null">#{result},</if>
+            <if test="maintenanceDate != null">#{maintenanceDate},</if>
+         </trim>
+    </insert>
+
+    <update id="updateBusMaintenance" parameterType="BusMaintenance">
+        update bus_maintenance
+        <trim prefix="SET" suffixOverrides=",">
+            <if test="deviceId != null">device_id = #{deviceId},</if>
+            <if test="maintenanceType != null">maintenance_type = #{maintenanceType},</if>
+            <if test="staffName != null">staff_name = #{staffName},</if>
+            <if test="cost != null">cost = #{cost},</if>
+            <if test="result != null">result = #{result},</if>
+            <if test="maintenanceDate != null">maintenance_date = #{maintenanceDate},</if>
+        </trim>
+        where maintenance_id = #{maintenanceId}
+    </update>
+
+    <delete id="deleteBusMaintenanceByMaintenanceId" parameterType="Long">
+        delete from bus_maintenance where maintenance_id = #{maintenanceId}
+    </delete>
+
+    <delete id="deleteBusMaintenanceByMaintenanceIds" parameterType="String">
+        delete from bus_maintenance where maintenance_id in 
+        <foreach item="maintenanceId" collection="array" open="(" separator="," close=")">
+            #{maintenanceId}
+        </foreach>
+    </delete>
+</mapper>

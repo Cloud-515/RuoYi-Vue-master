@@ -1,0 +1,85 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<!DOCTYPE mapper
+PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
+"http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.ruoyi.system.mapper.BusOperatorMapper">
+    
+    <resultMap type="BusOperator" id="BusOperatorResult">
+        <result property="operatorId"    column="operator_id"    />
+        <result property="operatorName"    column="operator_name"    />
+        <result property="licenseNo"    column="license_no"    />
+        <result property="contactName"    column="contact_name"    />
+        <result property="contactPhone"    column="contact_phone"    />
+        <result property="shareRatio"    column="share_ratio"    />
+        <result property="status"    column="status"    />
+        <result property="createTime"    column="create_time"    />
+    </resultMap>
+
+    <sql id="selectBusOperatorVo">
+        select operator_id, operator_name, license_no, contact_name, contact_phone, share_ratio, status, create_time from bus_operator
+    </sql>
+
+    <select id="selectBusOperatorList" parameterType="BusOperator" resultMap="BusOperatorResult">
+        <include refid="selectBusOperatorVo"/>
+        <where>  
+            <if test="operatorName != null  and operatorName != ''"> and operator_name like concat('%', #{operatorName}, '%')</if>
+            <if test="licenseNo != null  and licenseNo != ''"> and license_no = #{licenseNo}</if>
+            <if test="contactName != null  and contactName != ''"> and contact_name like concat('%', #{contactName}, '%')</if>
+            <if test="contactPhone != null  and contactPhone != ''"> and contact_phone = #{contactPhone}</if>
+            <if test="shareRatio != null "> and share_ratio = #{shareRatio}</if>
+            <if test="status != null  and status != ''"> and status = #{status}</if>
+        </where>
+    </select>
+    
+    <select id="selectBusOperatorByOperatorId" parameterType="Long" resultMap="BusOperatorResult">
+        <include refid="selectBusOperatorVo"/>
+        where operator_id = #{operatorId}
+    </select>
+
+    <insert id="insertBusOperator" parameterType="BusOperator" useGeneratedKeys="true" keyProperty="operatorId">
+        insert into bus_operator
+        <trim prefix="(" suffix=")" suffixOverrides=",">
+            <if test="operatorName != null and operatorName != ''">operator_name,</if>
+            <if test="licenseNo != null">license_no,</if>
+            <if test="contactName != null">contact_name,</if>
+            <if test="contactPhone != null">contact_phone,</if>
+            <if test="shareRatio != null">share_ratio,</if>
+            <if test="status != null">status,</if>
+            <if test="createTime != null">create_time,</if>
+         </trim>
+        <trim prefix="values (" suffix=")" suffixOverrides=",">
+            <if test="operatorName != null and operatorName != ''">#{operatorName},</if>
+            <if test="licenseNo != null">#{licenseNo},</if>
+            <if test="contactName != null">#{contactName},</if>
+            <if test="contactPhone != null">#{contactPhone},</if>
+            <if test="shareRatio != null">#{shareRatio},</if>
+            <if test="status != null">#{status},</if>
+            <if test="createTime != null">#{createTime},</if>
+         </trim>
+    </insert>
+
+    <update id="updateBusOperator" parameterType="BusOperator">
+        update bus_operator
+        <trim prefix="SET" suffixOverrides=",">
+            <if test="operatorName != null and operatorName != ''">operator_name = #{operatorName},</if>
+            <if test="licenseNo != null">license_no = #{licenseNo},</if>
+            <if test="contactName != null">contact_name = #{contactName},</if>
+            <if test="contactPhone != null">contact_phone = #{contactPhone},</if>
+            <if test="shareRatio != null">share_ratio = #{shareRatio},</if>
+            <if test="status != null">status = #{status},</if>
+            <if test="createTime != null">create_time = #{createTime},</if>
+        </trim>
+        where operator_id = #{operatorId}
+    </update>
+
+    <delete id="deleteBusOperatorByOperatorId" parameterType="Long">
+        delete from bus_operator where operator_id = #{operatorId}
+    </delete>
+
+    <delete id="deleteBusOperatorByOperatorIds" parameterType="String">
+        delete from bus_operator where operator_id in 
+        <foreach item="operatorId" collection="array" open="(" separator="," close=")">
+            #{operatorId}
+        </foreach>
+    </delete>
+</mapper>

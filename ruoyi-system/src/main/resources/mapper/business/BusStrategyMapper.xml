@@ -1,0 +1,80 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<!DOCTYPE mapper
+PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
+"http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.ruoyi.system.mapper.BusStrategyMapper">
+    
+    <resultMap type="BusStrategy" id="BusStrategyResult">
+        <result property="strategyId"    column="strategy_id"    />
+        <result property="strategyName"    column="strategy_name"    />
+        <result property="valleyPrice"    column="valley_price"    />
+        <result property="peakPrice"    column="peak_price"    />
+        <result property="recommendRange"    column="recommend_range"    />
+        <result property="isActive"    column="is_active"    />
+        <result property="remark"    column="remark"    />
+    </resultMap>
+
+    <sql id="selectBusStrategyVo">
+        select strategy_id, strategy_name, valley_price, peak_price, recommend_range, is_active, remark from bus_strategy
+    </sql>
+
+    <select id="selectBusStrategyList" parameterType="BusStrategy" resultMap="BusStrategyResult">
+        <include refid="selectBusStrategyVo"/>
+        <where>  
+            <if test="strategyName != null  and strategyName != ''"> and strategy_name like concat('%', #{strategyName}, '%')</if>
+            <if test="valleyPrice != null "> and valley_price = #{valleyPrice}</if>
+            <if test="peakPrice != null "> and peak_price = #{peakPrice}</if>
+            <if test="recommendRange != null "> and recommend_range = #{recommendRange}</if>
+            <if test="isActive != null  and isActive != ''"> and is_active = #{isActive}</if>
+        </where>
+    </select>
+    
+    <select id="selectBusStrategyByStrategyId" parameterType="Long" resultMap="BusStrategyResult">
+        <include refid="selectBusStrategyVo"/>
+        where strategy_id = #{strategyId}
+    </select>
+
+    <insert id="insertBusStrategy" parameterType="BusStrategy" useGeneratedKeys="true" keyProperty="strategyId">
+        insert into bus_strategy
+        <trim prefix="(" suffix=")" suffixOverrides=",">
+            <if test="strategyName != null">strategy_name,</if>
+            <if test="valleyPrice != null">valley_price,</if>
+            <if test="peakPrice != null">peak_price,</if>
+            <if test="recommendRange != null">recommend_range,</if>
+            <if test="isActive != null">is_active,</if>
+            <if test="remark != null">remark,</if>
+         </trim>
+        <trim prefix="values (" suffix=")" suffixOverrides=",">
+            <if test="strategyName != null">#{strategyName},</if>
+            <if test="valleyPrice != null">#{valleyPrice},</if>
+            <if test="peakPrice != null">#{peakPrice},</if>
+            <if test="recommendRange != null">#{recommendRange},</if>
+            <if test="isActive != null">#{isActive},</if>
+            <if test="remark != null">#{remark},</if>
+         </trim>
+    </insert>
+
+    <update id="updateBusStrategy" parameterType="BusStrategy">
+        update bus_strategy
+        <trim prefix="SET" suffixOverrides=",">
+            <if test="strategyName != null">strategy_name = #{strategyName},</if>
+            <if test="valleyPrice != null">valley_price = #{valleyPrice},</if>
+            <if test="peakPrice != null">peak_price = #{peakPrice},</if>
+            <if test="recommendRange != null">recommend_range = #{recommendRange},</if>
+            <if test="isActive != null">is_active = #{isActive},</if>
+            <if test="remark != null">remark = #{remark},</if>
+        </trim>
+        where strategy_id = #{strategyId}
+    </update>
+
+    <delete id="deleteBusStrategyByStrategyId" parameterType="Long">
+        delete from bus_strategy where strategy_id = #{strategyId}
+    </delete>
+
+    <delete id="deleteBusStrategyByStrategyIds" parameterType="String">
+        delete from bus_strategy where strategy_id in 
+        <foreach item="strategyId" collection="array" open="(" separator="," close=")">
+            #{strategyId}
+        </foreach>
+    </delete>
+</mapper>

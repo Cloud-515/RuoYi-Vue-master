@@ -1,0 +1,76 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<!DOCTYPE mapper
+PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
+"http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.ruoyi.system.mapper.BusSupplierMapper">
+    
+    <resultMap type="BusSupplier" id="BusSupplierResult">
+        <result property="supplierId"    column="supplier_id"    />
+        <result property="supplierName"    column="supplier_name"    />
+        <result property="contactPerson"    column="contact_person"    />
+        <result property="contactPhone"    column="contact_phone"    />
+        <result property="productRange"    column="product_range"    />
+        <result property="status"    column="status"    />
+    </resultMap>
+
+    <sql id="selectBusSupplierVo">
+        select supplier_id, supplier_name, contact_person, contact_phone, product_range, status from bus_supplier
+    </sql>
+
+    <select id="selectBusSupplierList" parameterType="BusSupplier" resultMap="BusSupplierResult">
+        <include refid="selectBusSupplierVo"/>
+        <where>  
+            <if test="supplierName != null  and supplierName != ''"> and supplier_name like concat('%', #{supplierName}, '%')</if>
+            <if test="contactPerson != null  and contactPerson != ''"> and contact_person = #{contactPerson}</if>
+            <if test="contactPhone != null  and contactPhone != ''"> and contact_phone = #{contactPhone}</if>
+            <if test="productRange != null  and productRange != ''"> and product_range = #{productRange}</if>
+            <if test="status != null  and status != ''"> and status = #{status}</if>
+        </where>
+    </select>
+    
+    <select id="selectBusSupplierBySupplierId" parameterType="Long" resultMap="BusSupplierResult">
+        <include refid="selectBusSupplierVo"/>
+        where supplier_id = #{supplierId}
+    </select>
+
+    <insert id="insertBusSupplier" parameterType="BusSupplier" useGeneratedKeys="true" keyProperty="supplierId">
+        insert into bus_supplier
+        <trim prefix="(" suffix=")" suffixOverrides=",">
+            <if test="supplierName != null and supplierName != ''">supplier_name,</if>
+            <if test="contactPerson != null">contact_person,</if>
+            <if test="contactPhone != null">contact_phone,</if>
+            <if test="productRange != null">product_range,</if>
+            <if test="status != null">status,</if>
+         </trim>
+        <trim prefix="values (" suffix=")" suffixOverrides=",">
+            <if test="supplierName != null and supplierName != ''">#{supplierName},</if>
+            <if test="contactPerson != null">#{contactPerson},</if>
+            <if test="contactPhone != null">#{contactPhone},</if>
+            <if test="productRange != null">#{productRange},</if>
+            <if test="status != null">#{status},</if>
+         </trim>
+    </insert>
+
+    <update id="updateBusSupplier" parameterType="BusSupplier">
+        update bus_supplier
+        <trim prefix="SET" suffixOverrides=",">
+            <if test="supplierName != null and supplierName != ''">supplier_name = #{supplierName},</if>
+            <if test="contactPerson != null">contact_person = #{contactPerson},</if>
+            <if test="contactPhone != null">contact_phone = #{contactPhone},</if>
+            <if test="productRange != null">product_range = #{productRange},</if>
+            <if test="status != null">status = #{status},</if>
+        </trim>
+        where supplier_id = #{supplierId}
+    </update>
+
+    <delete id="deleteBusSupplierBySupplierId" parameterType="Long">
+        delete from bus_supplier where supplier_id = #{supplierId}
+    </delete>
+
+    <delete id="deleteBusSupplierBySupplierIds" parameterType="String">
+        delete from bus_supplier where supplier_id in 
+        <foreach item="supplierId" collection="array" open="(" separator="," close=")">
+            #{supplierId}
+        </foreach>
+    </delete>
+</mapper>

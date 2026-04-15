@@ -1,0 +1,105 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<!DOCTYPE mapper
+PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
+"http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.ruoyi.system.mapper.BusOrderMapper">
+    
+    <resultMap type="BusOrder" id="BusOrderResult">
+        <result property="orderId"    column="order_id"    />
+        <result property="orderSn"    column="order_sn"    />
+        <result property="memberId"    column="member_id"    />
+        <result property="deviceId"    column="device_id"    />
+        <result property="startTime"    column="start_time"    />
+        <result property="endTime"    column="end_time"    />
+        <result property="duration"    column="duration"    />
+        <result property="totalPower"    column="total_power"    />
+        <result property="totalMoney"    column="total_money"    />
+        <result property="payStatus"    column="pay_status"    />
+        <result property="chainHash"    column="chain_hash"    />
+        <result property="createTime"    column="create_time"    />
+    </resultMap>
+
+    <sql id="selectBusOrderVo">
+        select order_id, order_sn, member_id, device_id, start_time, end_time, duration, total_power, total_money, pay_status, chain_hash, create_time from bus_order
+    </sql>
+
+    <select id="selectBusOrderList" parameterType="BusOrder" resultMap="BusOrderResult">
+        <include refid="selectBusOrderVo"/>
+        <where>  
+            <if test="orderSn != null  and orderSn != ''"> and order_sn = #{orderSn}</if>
+            <if test="memberId != null "> and member_id = #{memberId}</if>
+            <if test="deviceId != null "> and device_id = #{deviceId}</if>
+            <if test="startTime != null "> and start_time = #{startTime}</if>
+            <if test="endTime != null "> and end_time = #{endTime}</if>
+            <if test="duration != null "> and duration = #{duration}</if>
+            <if test="totalPower != null "> and total_power = #{totalPower}</if>
+            <if test="totalMoney != null "> and total_money = #{totalMoney}</if>
+            <if test="payStatus != null  and payStatus != ''"> and pay_status = #{payStatus}</if>
+            <if test="chainHash != null  and chainHash != ''"> and chain_hash = #{chainHash}</if>
+        </where>
+    </select>
+    
+    <select id="selectBusOrderByOrderId" parameterType="Long" resultMap="BusOrderResult">
+        <include refid="selectBusOrderVo"/>
+        where order_id = #{orderId}
+    </select>
+
+    <insert id="insertBusOrder" parameterType="BusOrder" useGeneratedKeys="true" keyProperty="orderId">
+        insert into bus_order
+        <trim prefix="(" suffix=")" suffixOverrides=",">
+            <if test="orderSn != null and orderSn != ''">order_sn,</if>
+            <if test="memberId != null">member_id,</if>
+            <if test="deviceId != null">device_id,</if>
+            <if test="startTime != null">start_time,</if>
+            <if test="endTime != null">end_time,</if>
+            <if test="duration != null">duration,</if>
+            <if test="totalPower != null">total_power,</if>
+            <if test="totalMoney != null">total_money,</if>
+            <if test="payStatus != null">pay_status,</if>
+            <if test="chainHash != null">chain_hash,</if>
+            <if test="createTime != null">create_time,</if>
+         </trim>
+        <trim prefix="values (" suffix=")" suffixOverrides=",">
+            <if test="orderSn != null and orderSn != ''">#{orderSn},</if>
+            <if test="memberId != null">#{memberId},</if>
+            <if test="deviceId != null">#{deviceId},</if>
+            <if test="startTime != null">#{startTime},</if>
+            <if test="endTime != null">#{endTime},</if>
+            <if test="duration != null">#{duration},</if>
+            <if test="totalPower != null">#{totalPower},</if>
+            <if test="totalMoney != null">#{totalMoney},</if>
+            <if test="payStatus != null">#{payStatus},</if>
+            <if test="chainHash != null">#{chainHash},</if>
+            <if test="createTime != null">#{createTime},</if>
+         </trim>
+    </insert>
+
+    <update id="updateBusOrder" parameterType="BusOrder">
+        update bus_order
+        <trim prefix="SET" suffixOverrides=",">
+            <if test="orderSn != null and orderSn != ''">order_sn = #{orderSn},</if>
+            <if test="memberId != null">member_id = #{memberId},</if>
+            <if test="deviceId != null">device_id = #{deviceId},</if>
+            <if test="startTime != null">start_time = #{startTime},</if>
+            <if test="endTime != null">end_time = #{endTime},</if>
+            <if test="duration != null">duration = #{duration},</if>
+            <if test="totalPower != null">total_power = #{totalPower},</if>
+            <if test="totalMoney != null">total_money = #{totalMoney},</if>
+            <if test="payStatus != null">pay_status = #{payStatus},</if>
+            <if test="chainHash != null">chain_hash = #{chainHash},</if>
+            <if test="createTime != null">create_time = #{createTime},</if>
+        </trim>
+        where order_id = #{orderId}
+    </update>
+
+    <delete id="deleteBusOrderByOrderId" parameterType="Long">
+        delete from bus_order where order_id = #{orderId}
+    </delete>
+
+    <delete id="deleteBusOrderByOrderIds" parameterType="String">
+        delete from bus_order where order_id in 
+        <foreach item="orderId" collection="array" open="(" separator="," close=")">
+            #{orderId}
+        </foreach>
+    </delete>
+</mapper>

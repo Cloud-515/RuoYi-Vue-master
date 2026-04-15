@@ -1,0 +1,103 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<!DOCTYPE mapper
+PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
+"http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.ruoyi.system.mapper.BusDeviceMapper">
+    
+    <resultMap type="BusDevice" id="BusDeviceResult">
+        <result property="deviceId"    column="device_id"    />
+        <result property="deviceSn"    column="device_sn"    />
+        <result property="deviceName"    column="device_name"    />
+        <result property="stationId"    column="station_id"    />
+        <result property="deviceType"    column="device_type"    />
+        <result property="power"    column="power"    />
+        <result property="deviceStatus"    column="device_status"    />
+        <result property="voltage"    column="voltage"    />
+        <result property="current"    column="current"    />
+        <result property="createTime"    column="create_time"    />
+        <result property="updateTime"    column="update_time"    />
+        <result property="remark"    column="remark"    />
+    </resultMap>
+
+    <sql id="selectBusDeviceVo">
+        select device_id, device_sn, device_name, station_id, device_type, power, device_status, voltage, current, create_time, update_time, remark from bus_device
+    </sql>
+
+    <select id="selectBusDeviceList" parameterType="BusDevice" resultMap="BusDeviceResult">
+        <include refid="selectBusDeviceVo"/>
+        <where>  
+            <if test="deviceSn != null  and deviceSn != ''"> and device_sn = #{deviceSn}</if>
+            <if test="deviceName != null  and deviceName != ''"> and device_name like concat('%', #{deviceName}, '%')</if>
+            <if test="stationId != null "> and station_id = #{stationId}</if>
+            <if test="deviceType != null  and deviceType != ''"> and device_type = #{deviceType}</if>
+            <if test="power != null "> and power = #{power}</if>
+            <if test="deviceStatus != null  and deviceStatus != ''"> and device_status = #{deviceStatus}</if>
+            <if test="voltage != null "> and voltage = #{voltage}</if>
+            <if test="current != null "> and current = #{current}</if>
+        </where>
+    </select>
+    
+    <select id="selectBusDeviceByDeviceId" parameterType="Long" resultMap="BusDeviceResult">
+        <include refid="selectBusDeviceVo"/>
+        where device_id = #{deviceId}
+    </select>
+
+    <insert id="insertBusDevice" parameterType="BusDevice" useGeneratedKeys="true" keyProperty="deviceId">
+        insert into bus_device
+        <trim prefix="(" suffix=")" suffixOverrides=",">
+            <if test="deviceSn != null and deviceSn != ''">device_sn,</if>
+            <if test="deviceName != null">device_name,</if>
+            <if test="stationId != null">station_id,</if>
+            <if test="deviceType != null">device_type,</if>
+            <if test="power != null">power,</if>
+            <if test="deviceStatus != null">device_status,</if>
+            <if test="voltage != null">voltage,</if>
+            <if test="current != null">current,</if>
+            <if test="createTime != null">create_time,</if>
+            <if test="updateTime != null">update_time,</if>
+            <if test="remark != null">remark,</if>
+         </trim>
+        <trim prefix="values (" suffix=")" suffixOverrides=",">
+            <if test="deviceSn != null and deviceSn != ''">#{deviceSn},</if>
+            <if test="deviceName != null">#{deviceName},</if>
+            <if test="stationId != null">#{stationId},</if>
+            <if test="deviceType != null">#{deviceType},</if>
+            <if test="power != null">#{power},</if>
+            <if test="deviceStatus != null">#{deviceStatus},</if>
+            <if test="voltage != null">#{voltage},</if>
+            <if test="current != null">#{current},</if>
+            <if test="createTime != null">#{createTime},</if>
+            <if test="updateTime != null">#{updateTime},</if>
+            <if test="remark != null">#{remark},</if>
+         </trim>
+    </insert>
+
+    <update id="updateBusDevice" parameterType="BusDevice">
+        update bus_device
+        <trim prefix="SET" suffixOverrides=",">
+            <if test="deviceSn != null and deviceSn != ''">device_sn = #{deviceSn},</if>
+            <if test="deviceName != null">device_name = #{deviceName},</if>
+            <if test="stationId != null">station_id = #{stationId},</if>
+            <if test="deviceType != null">device_type = #{deviceType},</if>
+            <if test="power != null">power = #{power},</if>
+            <if test="deviceStatus != null">device_status = #{deviceStatus},</if>
+            <if test="voltage != null">voltage = #{voltage},</if>
+            <if test="current != null">current = #{current},</if>
+            <if test="createTime != null">create_time = #{createTime},</if>
+            <if test="updateTime != null">update_time = #{updateTime},</if>
+            <if test="remark != null">remark = #{remark},</if>
+        </trim>
+        where device_id = #{deviceId}
+    </update>
+
+    <delete id="deleteBusDeviceByDeviceId" parameterType="Long">
+        delete from bus_device where device_id = #{deviceId}
+    </delete>
+
+    <delete id="deleteBusDeviceByDeviceIds" parameterType="String">
+        delete from bus_device where device_id in 
+        <foreach item="deviceId" collection="array" open="(" separator="," close=")">
+            #{deviceId}
+        </foreach>
+    </delete>
+</mapper>

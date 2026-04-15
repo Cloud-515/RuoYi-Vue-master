@@ -1,0 +1,75 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<!DOCTYPE mapper
+PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
+"http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.ruoyi.system.mapper.BusFeedbackMapper">
+    
+    <resultMap type="BusFeedback" id="BusFeedbackResult">
+        <result property="feedbackId"    column="feedback_id"    />
+        <result property="memberId"    column="member_id"    />
+        <result property="content"    column="content"    />
+        <result property="replyContent"    column="reply_content"    />
+        <result property="status"    column="status"    />
+        <result property="createTime"    column="create_time"    />
+    </resultMap>
+
+    <sql id="selectBusFeedbackVo">
+        select feedback_id, member_id, content, reply_content, status, create_time from bus_feedback
+    </sql>
+
+    <select id="selectBusFeedbackList" parameterType="BusFeedback" resultMap="BusFeedbackResult">
+        <include refid="selectBusFeedbackVo"/>
+        <where>  
+            <if test="memberId != null "> and member_id = #{memberId}</if>
+            <if test="content != null  and content != ''"> and content = #{content}</if>
+            <if test="replyContent != null  and replyContent != ''"> and reply_content = #{replyContent}</if>
+            <if test="status != null  and status != ''"> and status = #{status}</if>
+        </where>
+    </select>
+    
+    <select id="selectBusFeedbackByFeedbackId" parameterType="Long" resultMap="BusFeedbackResult">
+        <include refid="selectBusFeedbackVo"/>
+        where feedback_id = #{feedbackId}
+    </select>
+
+    <insert id="insertBusFeedback" parameterType="BusFeedback" useGeneratedKeys="true" keyProperty="feedbackId">
+        insert into bus_feedback
+        <trim prefix="(" suffix=")" suffixOverrides=",">
+            <if test="memberId != null">member_id,</if>
+            <if test="content != null">content,</if>
+            <if test="replyContent != null">reply_content,</if>
+            <if test="status != null">status,</if>
+            <if test="createTime != null">create_time,</if>
+         </trim>
+        <trim prefix="values (" suffix=")" suffixOverrides=",">
+            <if test="memberId != null">#{memberId},</if>
+            <if test="content != null">#{content},</if>
+            <if test="replyContent != null">#{replyContent},</if>
+            <if test="status != null">#{status},</if>
+            <if test="createTime != null">#{createTime},</if>
+         </trim>
+    </insert>
+
+    <update id="updateBusFeedback" parameterType="BusFeedback">
+        update bus_feedback
+        <trim prefix="SET" suffixOverrides=",">
+            <if test="memberId != null">member_id = #{memberId},</if>
+            <if test="content != null">content = #{content},</if>
+            <if test="replyContent != null">reply_content = #{replyContent},</if>
+            <if test="status != null">status = #{status},</if>
+            <if test="createTime != null">create_time = #{createTime},</if>
+        </trim>
+        where feedback_id = #{feedbackId}
+    </update>
+
+    <delete id="deleteBusFeedbackByFeedbackId" parameterType="Long">
+        delete from bus_feedback where feedback_id = #{feedbackId}
+    </delete>
+
+    <delete id="deleteBusFeedbackByFeedbackIds" parameterType="String">
+        delete from bus_feedback where feedback_id in 
+        <foreach item="feedbackId" collection="array" open="(" separator="," close=")">
+            #{feedbackId}
+        </foreach>
+    </delete>
+</mapper>
